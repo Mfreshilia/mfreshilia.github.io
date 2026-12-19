@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import Avatar from '../components/Avatar.astro';
 import { site } from '../data/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -11,12 +12,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
 <Base>
 	<section class="hero">
-		<p class="eyebrow">Website pribadi</p>
-		<h1>{site.tagline}</h1>
-		<p class="lead">{site.intro}</p>
-		<div class="hero-links">
-			{site.links.map((l) => <a href={l.url} class="pill">{l.label} →</a>)}
+		<div class="hero-text">
+			<p class="eyebrow">Website pribadi</p>
+			<h1>{site.tagline}</h1>
+			<p class="lead">{site.intro}</p>
+			<div class="hero-links">
+				{site.links.map((l) => <a href={l.url} class="pill">{l.label} →</a>)}
+			</div>
 		</div>
+		<Avatar class="hero-avatar" />
 	</section>
 
 	<section id="tentang">
@@ -54,6 +58,27 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 <style>
 	.hero {
 		margin-top: 5rem;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 2.5rem;
+	}
+
+	.hero :global(.hero-avatar) {
+		width: clamp(9rem, 22vw, 13rem);
+	}
+
+	@media (max-width: 40rem) {
+		.hero {
+			grid-template-columns: 1fr;
+			margin-top: 3rem;
+			gap: 1.5rem;
+		}
+
+		.hero :global(.hero-avatar) {
+			order: -1;
+			width: 8.5rem;
+		}
 	}
 
 	.hero h1 {
@@ -89,6 +114,18 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 	.pill:hover {
 		border-color: var(--accent);
 		color: var(--accent);
+	}
+
+	.pill:first-child {
+		background: var(--accent-fill);
+		border-color: var(--accent-fill);
+		color: #2b1d12;
+		font-weight: 600;
+	}
+
+	.pill:first-child:hover {
+		filter: brightness(1.05);
+		color: #2b1d12;
 	}
 
 	.projects {

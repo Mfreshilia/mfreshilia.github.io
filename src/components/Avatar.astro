@@ -1,0 +1,89 @@
+---
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg
+	class={className}
+	viewBox="0 0 240 240"
+	role="img"
+	aria-label="Ilustrasi Michelle"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<defs>
+		<clipPath id="avatar-circle">
+			<circle cx="120" cy="120" r="116"></circle>
+		</clipPath>
+	</defs>
+
+	<!-- latar lingkaran -->
+	<circle cx="120" cy="120" r="116" fill="var(--avatar-bg)"></circle>
+
+	<g clip-path="url(#avatar-circle)">
+		<!-- rambut belakang (panjang) -->
+		<path
+			d="M58 118c0-44 27-74 62-74s62 30 62 74v62c0 14-6 26-16 34H74c-10-8-16-20-16-34z"
+			fill="var(--hair)"></path>
+
+		<!-- badan / baju -->
+		<path d="M48 240c4-40 34-62 72-62s68 22 72 62z" fill="var(--shirt)"></path>
+		<!-- kerah -->
+		<path d="M100 182l20 22 20-22" fill="none" stroke="var(--shirt-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+		<!-- leher -->
+		<path d="M106 160h28v24c0 8-28 8-28 0z" fill="var(--skin-shade)"></path>
+
+		<!-- telinga -->
+		<ellipse cx="76" cy="122" rx="8" ry="11" fill="var(--skin)"></ellipse>
+		<ellipse cx="164" cy="122" rx="8" ry="11" fill="var(--skin)"></ellipse>
+		<!-- anting -->
+		<circle cx="76" cy="137" r="4" fill="var(--accent-fill)"></circle>
+		<circle cx="164" cy="137" r="4" fill="var(--accent-fill)"></circle>
+
+		<!-- wajah -->
+		<ellipse cx="120" cy="118" rx="44" ry="50" fill="var(--skin)"></ellipse>
+
+		<!-- poni -->
+		<path
+			d="M74 112c-2-34 20-56 46-56s50 20 46 56c-8-14-22-26-42-30-6 12-22 24-50 30z"
+			fill="var(--hair)"></path>
+
+		<!-- sanggul kecil -->
+		<circle cx="120" cy="46" r="20" fill="var(--hair)"></circle>
+		<path d="M104 58q16 8 32 0" fill="none" stroke="var(--accent-fill)" stroke-width="5" stroke-linecap="round"></path>
+
+		<!-- alis -->
+		<path d="M94 106q8-5 16 0M130 106q8-5 16 0" fill="none" stroke="var(--hair)" stroke-width="3" stroke-linecap="round"></path>
+
+		<!-- mata -->
+		<ellipse cx="102" cy="120" rx="4.5" ry="5.5" fill="var(--ink)"></ellipse>
+		<ellipse cx="138" cy="120" rx="4.5" ry="5.5" fill="var(--ink)"></ellipse>
+		<circle cx="103.5" cy="118" r="1.5" fill="#fff"></circle>
+		<circle cx="139.5" cy="118" r="1.5" fill="#fff"></circle>
+
+		<!-- pipi merona -->
+		<ellipse cx="92" cy="136" rx="8" ry="5" fill="var(--blush)"></ellipse>
+		<ellipse cx="148" cy="136" rx="8" ry="5" fill="var(--blush)"></ellipse>
+
+		<!-- senyum -->
+		<path d="M108 142q12 11 24 0" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"></path>
+	</g>
+</svg>
+
+<style>
+	svg {
+		--avatar-bg: var(--accent-soft);
+		--hair: #3b2417;
+		--skin: #f4c9a3;
+		--skin-shade: #e3b08a;
+		--shirt: var(--accent-fill);
+		--shirt-line: #fff4e6;
+		--blush: #f29c7a;
+		--ink: #2a1a10;
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

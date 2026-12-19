@@ -1,11 +1,13 @@
 :root {
-	--bg: #faf7f2;
-	--surface: #ffffff;
-	--text: #1f1b16;
-	--muted: #6b635a;
-	--line: #e6dfd5;
-	--accent: #b4532a;
-	--accent-soft: #f6e6dc;
+	/* Krem & jingga */
+	--bg: #fff6e8;
+	--surface: #fffcf6;
+	--text: #2b1d12;
+	--muted: #7a6250;
+	--line: #f0dfc6;
+	--accent: #c2410c; /* jingga tua: untuk teks & tautan */
+	--accent-fill: #f2801f; /* jingga terang: untuk bidang warna */
+	--accent-soft: #ffe4c2;
 	--serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 	--sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -14,13 +16,14 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #17140f;
-		--surface: #201c16;
-		--text: #f1ebe3;
-		--muted: #a89e92;
-		--line: #342e26;
-		--accent: #e58a5c;
-		--accent-soft: #3a2519;
+		--bg: #1c140c;
+		--surface: #26190f;
+		--text: #fbefdf;
+		--muted: #bfa58c;
+		--line: #3d2a1a;
+		--accent: #ff9a4d;
+		--accent-fill: #f2801f;
+		--accent-soft: #4a2c14;
 	}
 }
 
@@ -82,6 +85,7 @@ code {
 /* Header & footer */
 .site-header {
 	border-bottom: 1px solid var(--line);
+	border-top: 4px solid var(--accent-fill);
 }
 
 .header-inner {
