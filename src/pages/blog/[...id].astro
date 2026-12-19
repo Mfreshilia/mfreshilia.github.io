@@ -16,7 +16,7 @@ const date = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', y
 
 <Base title={post.data.title} description={post.data.description}>
 	<article>
-		<p class="back"><a href="/blog/">← Semua tulisan</a></p>
+		<p class="back"><a class="arrow-link" href="/blog/"><span aria-hidden="true">←</span> Semua tulisan</a></p>
 		<time datetime={post.data.date.toISOString()}>{date}</time>
 		<h1>{post.data.title}</h1>
 		<div class="prose">
@@ -27,7 +27,8 @@ const date = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', y
 
 <style>
 	article {
-		margin-top: 3.5rem;
+		margin: 4rem auto 0;
+		max-width: 44rem;
 	}
 
 	.back {
@@ -41,7 +42,7 @@ const date = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', y
 	}
 
 	h1 {
-		font-size: clamp(2rem, 6vw, 2.75rem);
+		font-size: clamp(2.2rem, 6vw, 3.2rem);
 		margin: 0.25rem 0 2rem;
 	}
 

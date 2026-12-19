@@ -16,9 +16,14 @@ const fmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', ye
 		<ul class="posts">
 			{posts.map((post) => (
 				<li>
+					<h3>
+						<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+					</h3>
+					<p class="sub">{post.data.description}</p>
 					<time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
-					<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-					<p>{post.data.description}</p>
+					<a class="arrow-link more" href={`/blog/${post.id}/`}>
+						Baca selengkapnya <span class="arrow" aria-hidden="true">→</span>
+					</a>
 				</li>
 			))}
 		</ul>
@@ -29,39 +34,40 @@ const fmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', ye
 	.posts {
 		list-style: none;
 		padding: 0;
-		margin: 0 0 1.5rem;
+		margin: 0;
+		display: grid;
+		gap: 3rem;
 	}
 
-	.posts li {
-		padding-block: 1rem;
-		border-bottom: 1px solid var(--line);
+	h3 {
+		font-size: 1.5rem;
+		margin: 0;
 	}
 
-	.posts li:first-child {
-		padding-top: 0;
-	}
-
-	time {
-		display: block;
-		font-size: 0.85rem;
-		color: var(--muted);
-	}
-
-	.posts a {
-		font-family: var(--serif);
-		font-size: 1.25rem;
-		font-weight: 600;
+	h3 a {
 		color: var(--text);
 		text-decoration: none;
 	}
 
-	.posts a:hover {
+	h3 a:hover {
 		color: var(--accent);
 	}
 
-	.posts p {
-		margin: 0.25rem 0 0;
+	.sub {
+		margin: 0.2rem 0 0.5rem;
+		font-weight: 700;
+		color: var(--secondary);
+		font-size: 1.05rem;
+	}
+
+	time {
+		display: block;
+		font-size: 0.9rem;
 		color: var(--muted);
+		margin-bottom: 0.75rem;
+	}
+
+	.more {
 		font-size: 0.95rem;
 	}
 </style>

@@ -9,7 +9,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 ---
 
 <Base title="Tulisan" description="Semua tulisan dan catatan.">
-	<section>
+	<section class="page">
 		<p class="eyebrow">Tulisan</p>
 		<h1 class="page-title">Semua tulisan</h1>
 		<PostList posts={posts} />
@@ -17,8 +17,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 </Base>
 
 <style>
+	.page {
+		max-width: 46rem;
+		margin-top: 4rem;
+	}
+
 	.page-title {
-		font-size: clamp(2rem, 6vw, 2.75rem);
-		margin: 0 0 2rem;
+		font-size: clamp(2.2rem, 6vw, 3rem);
+		margin: 0 0 3rem;
 	}
 </style>

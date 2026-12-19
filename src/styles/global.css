@@ -1,30 +1,52 @@
+@import '@fontsource-variable/nunito';
+
+/* ---------- Palet krem & jingga ---------- */
 :root {
-	/* Krem & jingga */
 	--bg: #fff6e8;
 	--surface: #fffcf6;
 	--text: #2b1d12;
-	--muted: #7a6250;
+	--muted: #6f5847;
 	--line: #f0dfc6;
-	--accent: #c2410c; /* jingga tua: untuk teks & tautan */
-	--accent-fill: #f2801f; /* jingga terang: untuk bidang warna */
+	--accent: #c2410c; /* jingga tua: teks, tautan, judul kecil */
+	--accent-fill: #f2801f; /* jingga terang: bidang warna */
 	--accent-soft: #ffe4c2;
-	--serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-	--sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--secondary: #9a3412; /* subjudul */
+	--header-bg: rgb(255 246 232 / 0.8);
+
+	/* lapisan ilustrasi bukit */
+	--sky-1: #ffd9a8;
+	--sky-2: #ffe7c7;
+	--hill-1: #ffc285;
+	--hill-2: #ffb066;
+	--hill-3: #fbd3a4;
+	--sun: #ffffff;
+
+	--sans: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
-	color-scheme: light dark;
+	--radius: 12px;
+	--wrap: 70rem;
+	color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #1c140c;
-		--surface: #26190f;
-		--text: #fbefdf;
-		--muted: #bfa58c;
-		--line: #3d2a1a;
-		--accent: #ff9a4d;
-		--accent-fill: #f2801f;
-		--accent-soft: #4a2c14;
-	}
+:root[data-theme='dark'] {
+	--bg: #1c140c;
+	--surface: #26190f;
+	--text: #fbefdf;
+	--muted: #c4ab92;
+	--line: #3d2a1a;
+	--accent: #ff9a4d;
+	--accent-fill: #f2801f;
+	--accent-soft: #4a2c14;
+	--secondary: #ffb877;
+	--header-bg: rgb(28 20 12 / 0.8);
+
+	--sky-1: #3a2312;
+	--sky-2: #2c1b0e;
+	--hill-1: #6b3510;
+	--hill-2: #8a4313;
+	--hill-3: #4a2a14;
+	--sun: #ffd08a;
+	color-scheme: dark;
 }
 
 *,
@@ -42,12 +64,13 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--sans);
-	font-size: 1.0625rem;
-	line-height: 1.65;
+	font-size: 1.125rem;
+	line-height: 1.7;
 	-webkit-font-smoothing: antialiased;
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 main {
@@ -55,7 +78,7 @@ main {
 }
 
 .wrap {
-	width: min(100% - 2.5rem, 46rem);
+	width: min(100% - 2.5rem, var(--wrap));
 	margin-inline: auto;
 }
 
@@ -67,102 +90,79 @@ a {
 h1,
 h2,
 h3 {
-	font-family: var(--serif);
-	font-weight: 600;
+	font-weight: 800;
 	line-height: 1.2;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 
 code {
 	font-family: var(--mono);
-	font-size: 0.9em;
+	font-size: 0.88em;
 	background: var(--accent-soft);
 	padding: 0.1em 0.35em;
 	border-radius: 4px;
 }
 
-/* Header & footer */
-.site-header {
-	border-bottom: 1px solid var(--line);
-	border-top: 4px solid var(--accent-fill);
-}
-
-.header-inner {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	padding-block: 1.1rem;
-}
-
-.brand {
-	font-family: var(--serif);
-	font-size: 1.25rem;
-	font-weight: 600;
-	color: var(--text);
-	text-decoration: none;
-}
-
-nav {
-	display: flex;
-	gap: 1.25rem;
-}
-
-nav a {
-	color: var(--muted);
-	text-decoration: none;
-	font-size: 0.95rem;
-}
-
-nav a:hover,
-nav a[aria-current='page'] {
-	color: var(--text);
-}
-
-.site-footer {
-	border-top: 1px solid var(--line);
-	margin-top: 5rem;
-	color: var(--muted);
-	font-size: 0.9rem;
-}
-
-.footer-inner {
-	display: flex;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	padding-block: 1.5rem;
-}
-
-.footer-links {
-	display: flex;
-	gap: 1rem;
-}
-
-.footer-links a {
-	color: var(--muted);
-}
-
-/* Sections */
-section {
-	margin-top: 4.5rem;
-}
-
+/* Judul kecil berhuruf kapital, warna aksen */
 .eyebrow {
-	font-size: 0.8rem;
-	font-weight: 600;
-	letter-spacing: 0.12em;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--accent);
-	margin: 0 0 0.75rem;
-}
-
-section > h2 {
-	font-size: 1.75rem;
 	margin: 0 0 1.25rem;
 }
 
 .muted {
 	color: var(--muted);
+}
+
+/* Tautan dengan panah yang bergeser saat di-hover */
+.arrow-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-weight: 700;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.arrow-link .arrow {
+	transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.arrow-link:hover .arrow {
+	transform: translateX(4px);
+}
+
+/* Pil kategori */
+.chips {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.chips li {
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 0.2rem 0.7rem;
+	border-radius: 6px;
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	html {
+		scroll-behavior: auto;
+	}
 }

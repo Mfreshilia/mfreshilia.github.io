@@ -3,129 +3,259 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import Avatar from '../components/Avatar.astro';
+import Hills from '../components/Hills.astro';
 import { site } from '../data/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 	.slice(0, 3);
+
+const topics = [...new Set(site.projects.flatMap((p) => p.tags))];
 ---
 
 <Base>
-	<section class="hero">
-		<div class="hero-text">
-			<p class="eyebrow">Website pribadi</p>
-			<h1>{site.tagline}</h1>
-			<p class="lead">{site.intro}</p>
-			<div class="hero-links">
-				{site.links.map((l) => <a href={l.url} class="pill">{l.label} →</a>)}
+	<div class="hero" slot="hero">
+		<div class="sun" aria-hidden="true"></div>
+		<div class="wrap hero-inner">
+			<div class="hero-text">
+				<p class="eyebrow">Website pribadi</p>
+				<h1>{site.tagline}</h1>
+				<p class="lead">{site.intro}</p>
+				<div class="hero-links">
+					{
+						site.links.map((l, i) => (
+							<a href={l.url} class:list={['btn', { primary: i === 0 }]}>
+								{l.label} <span aria-hidden="true">→</span>
+							</a>
+						))
+					}
+				</div>
+			</div>
+			<div class="avatar-wrap">
+				<Avatar class="hero-avatar" />
 			</div>
 		</div>
-		<Avatar class="hero-avatar" />
-	</section>
+		<Hills />
+	</div>
 
-	<section id="tentang">
-		<p class="eyebrow">Tentang</p>
-		<h2>Sedikit tentang saya</h2>
-		{site.about.map((p) => <p>{p}</p>)}
-	</section>
+	<div class="layout">
+		<div class="main-col">
+			<section id="tentang">
+				<h2 class="eyebrow">Tentang</h2>
+				<h3 class="section-title">Sedikit tentang saya</h3>
+				{site.about.map((p) => <p>{p}</p>)}
+			</section>
 
-	<section id="proyek">
-		<p class="eyebrow">Proyek</p>
-		<h2>Yang sedang dan pernah saya kerjakan</h2>
-		<ul class="projects">
-			{
-				site.projects.map((p) => (
-					<li class="card">
-						<h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
-						<p class="muted">{p.description}</p>
-						<ul class="tags">
-							{p.tags.map((t) => <li>{t}</li>)}
-						</ul>
+			<section id="proyek">
+				<h2 class="eyebrow">Proyek</h2>
+				<ul class="projects">
+					{
+						site.projects.map((p) => (
+							<li>
+								<h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+								<p class="sub">{p.tags.join(' · ')}</p>
+								<p>{p.description}</p>
+								{p.url && (
+									<a class="arrow-link" href={p.url}>
+										Lihat proyek <span class="arrow" aria-hidden="true">→</span>
+									</a>
+								)}
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section id="tulisan">
+				<h2 class="eyebrow">Tulisan terbaru</h2>
+				<PostList posts={posts} />
+				<a class="btn all-posts" href="/blog/">Lihat semua tulisan <span aria-hidden="true">→</span></a>
+			</section>
+		</div>
+
+		<aside class="side-col">
+			<div class="side-block">
+				<h2 class="eyebrow">Jelajahi topik</h2>
+				<ul class="chips">
+					{topics.map((t) => <li>{t}</li>)}
+				</ul>
+			</div>
+			<div class="side-block">
+				<h2 class="eyebrow">Tautan</h2>
+				<ul class="arrow-list">
+					{
+						site.links.map((l) => (
+							<li>
+								<a class="arrow-link" href={l.url}>
+									<span class="arrow" aria-hidden="true">→</span> {l.label}
+								</a>
+							</li>
+						))
+					}
+					<li>
+						<a class="arrow-link" href="/blog/"><span class="arrow" aria-hidden="true">→</span> Semua tulisan</a>
 					</li>
-				))
-			}
-		</ul>
-	</section>
-
-	<section id="tulisan">
-		<p class="eyebrow">Tulisan</p>
-		<h2>Catatan terbaru</h2>
-		<PostList posts={posts} />
-		<p><a href="/blog/">Lihat semua tulisan →</a></p>
-	</section>
+				</ul>
+			</div>
+		</aside>
+	</div>
 </Base>
 
 <style>
+	/* ---------- Hero ---------- */
 	.hero {
-		margin-top: 5rem;
+		position: relative;
+		overflow: hidden;
+		margin-top: -4.5rem; /* naik ke bawah header lengket */
+		padding-top: 4.5rem;
+		background: linear-gradient(to bottom, var(--sky-1), var(--sky-2) 70%, var(--bg));
+		transition: background 0.3s ease;
+	}
+
+	.sun {
+		position: absolute;
+		top: 5.5rem;
+		right: 8%;
+		width: clamp(10rem, 24vw, 20rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle, var(--sun) 0%, transparent 68%);
+		opacity: 0.75;
+		pointer-events: none;
+	}
+
+	.hero-inner {
+		position: relative;
 		display: grid;
 		grid-template-columns: 1fr auto;
 		align-items: center;
-		gap: 2.5rem;
-	}
-
-	.hero :global(.hero-avatar) {
-		width: clamp(9rem, 22vw, 13rem);
-	}
-
-	@media (max-width: 40rem) {
-		.hero {
-			grid-template-columns: 1fr;
-			margin-top: 3rem;
-			gap: 1.5rem;
-		}
-
-		.hero :global(.hero-avatar) {
-			order: -1;
-			width: 8.5rem;
-		}
+		gap: 3rem;
+		padding-top: 4rem;
 	}
 
 	.hero h1 {
-		font-size: clamp(2.4rem, 7vw, 3.6rem);
+		font-size: clamp(2.6rem, 6.5vw, 4.2rem);
 		margin: 0 0 1.25rem;
+		color: var(--text);
 	}
 
 	.lead {
-		font-size: 1.2rem;
+		font-size: 1.25rem;
 		color: var(--muted);
-		max-width: 38rem;
+		max-width: 36rem;
 		margin: 0;
 	}
 
 	.hero-links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.6rem;
+		gap: 0.75rem;
 		margin-top: 2rem;
 	}
 
-	.pill {
-		display: inline-block;
-		padding: 0.45rem 1rem;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		background: var(--surface);
-		color: var(--text);
+	.avatar-wrap {
+		width: clamp(10rem, 24vw, 16rem);
+	}
+
+	.avatar-wrap :global(.hero-avatar) {
+		filter: drop-shadow(0 12px 24px rgb(154 52 18 / 0.18));
+		transform-origin: 50% 90%;
+		animation: float 6s ease-in-out infinite;
+		transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.6, 1);
+	}
+
+	.avatar-wrap:hover :global(.hero-avatar) {
+		animation: wiggle 0.6s ease-in-out;
+	}
+
+	@keyframes float {
+		0%,
+		100% {
+			translate: 0 0;
+		}
+		50% {
+			translate: 0 -8px;
+		}
+	}
+
+	@keyframes wiggle {
+		0%,
+		100% {
+			rotate: 0deg;
+		}
+		25% {
+			rotate: -6deg;
+		}
+		75% {
+			rotate: 6deg;
+		}
+	}
+
+	@media (max-width: 44rem) {
+		.hero-inner {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+			padding-top: 2rem;
+		}
+		.avatar-wrap {
+			order: -1;
+			width: 9rem;
+		}
+	}
+
+	/* Tombol */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.6rem 1.3rem;
+		border-radius: 10px;
+		font-weight: 700;
+		font-size: 1rem;
 		text-decoration: none;
-		font-size: 0.95rem;
+		color: var(--text);
+		background: var(--surface);
+		border: 2px solid var(--line);
+		transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1), box-shadow 0.25s ease;
 	}
 
-	.pill:hover {
-		border-color: var(--accent);
-		color: var(--accent);
+	.btn:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 8px 18px rgb(154 52 18 / 0.15);
 	}
 
-	.pill:first-child {
+	.btn.primary {
 		background: var(--accent-fill);
 		border-color: var(--accent-fill);
 		color: #2b1d12;
-		font-weight: 600;
 	}
 
-	.pill:first-child:hover {
-		filter: brightness(1.05);
-		color: #2b1d12;
+	/* ---------- Dua kolom ---------- */
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 18rem;
+		gap: 5rem;
+		margin-top: 2rem;
+	}
+
+	@media (max-width: 56rem) {
+		.layout {
+			grid-template-columns: 1fr;
+			gap: 3rem;
+		}
+	}
+
+	section + section {
+		margin-top: 5rem;
+	}
+
+	section {
+		scroll-margin-top: 6rem;
+	}
+
+	.section-title {
+		font-size: 1.75rem;
+		margin: 0 0 1rem;
 	}
 
 	.projects {
@@ -133,48 +263,61 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 		padding: 0;
 		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
-		gap: 1rem;
+		gap: 3rem;
 	}
 
-	.card {
-		background: var(--surface);
-		border: 1px solid var(--line);
-		border-radius: 12px;
-		padding: 1.25rem;
-		display: flex;
-		flex-direction: column;
+	.projects h3 {
+		font-size: 1.5rem;
+		margin: 0;
 	}
 
-	.card h3 {
-		font-size: 1.15rem;
-		margin: 0 0 0.5rem;
-	}
-
-	.card h3 a {
+	.projects h3 a {
 		color: var(--text);
+		text-decoration: none;
 	}
 
-	.card p {
-		margin: 0 0 1rem;
-		font-size: 0.95rem;
-		flex: 1;
+	.projects h3 a:hover {
+		color: var(--accent);
 	}
 
-	.tags {
+	.projects .sub {
+		margin: 0.2rem 0 0.5rem;
+		font-weight: 700;
+		color: var(--secondary);
+	}
+
+	.projects p {
+		margin: 0 0 0.75rem;
+	}
+
+	.all-posts {
+		margin-top: 3rem;
+	}
+
+	/* ---------- Sidebar ---------- */
+	.side-col {
+		position: sticky;
+		top: 6rem;
+		align-self: start;
+		display: grid;
+		gap: 3rem;
+	}
+
+	@media (max-width: 56rem) {
+		.side-col {
+			position: static;
+		}
+	}
+
+	.arrow-list {
 		list-style: none;
 		padding: 0;
 		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
+		display: grid;
+		gap: 0.9rem;
 	}
 
-	.tags li {
-		font-size: 0.75rem;
-		padding: 0.15rem 0.55rem;
-		border-radius: 999px;
-		background: var(--accent-soft);
+	.arrow-list .arrow {
 		color: var(--accent);
 	}
 </style>

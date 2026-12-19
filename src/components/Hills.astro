@@ -1,0 +1,47 @@
+---
+// Ilustrasi bukit berlapis dengan matahari. Lapisan terakhir berwarna sama
+// dengan latar halaman supaya menyatu dengan konten di bawahnya.
+interface Props {
+	flip?: boolean;
+	class?: string;
+}
+const { flip = false, class: className } = Astro.props;
+---
+
+<svg
+	class:list={['hills', className, { flip }]}
+	viewBox="0 0 1440 320"
+	preserveAspectRatio="none"
+	aria-hidden="true"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<path
+		fill="var(--hill-3)"
+		d="M0 150c120-50 240-70 360-40s210 70 330 50 220-90 360-90 270 50 390 80v170H0z"></path>
+	<path
+		fill="var(--hill-1)"
+		d="M0 210c100-40 210-60 330-30s200 60 320 50 240-80 380-70 280 60 410 70v90H0z"></path>
+	<path
+		fill="var(--hill-2)"
+		d="M0 250c140-30 260-40 400-15s240 45 380 35 260-55 400-55 210 25 260 35v70H0z"
+		opacity="0.55"></path>
+	<path
+		fill="var(--bg)"
+		d="M0 280c160-20 320-30 480-15s300 30 460 25 330-30 500-25v55H0z"></path>
+</svg>
+
+<style>
+	.hills {
+		display: block;
+		width: 100%;
+		height: clamp(7rem, 16vw, 13rem);
+	}
+
+	.flip {
+		transform: scaleY(-1);
+	}
+
+	.hills path {
+		transition: fill 0.3s ease;
+	}
+</style>
