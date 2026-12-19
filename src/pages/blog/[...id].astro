@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+	post.data.date,
+);
+---
+
+<Base title={post.data.title} description={post.data.description}>
+	<article>
+		<p class="back"><a href="/blog/">← Semua tulisan</a></p>
+		<time datetime={post.data.date.toISOString()}>{date}</time>
+		<h1>{post.data.title}</h1>
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+</Base>
+
+<style>
+	article {
+		margin-top: 3.5rem;
+	}
+
+	.back {
+		margin: 0 0 2rem;
+		font-size: 0.95rem;
+	}
+
+	time {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	h1 {
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		margin: 0.25rem 0 2rem;
+	}
+
+	.prose :global(h2) {
+		font-size: 1.5rem;
+		margin: 2.5rem 0 0.75rem;
+	}
+
+	.prose :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+	}
+
+	.prose :global(blockquote) {
+		margin: 1.5rem 0;
+		padding-left: 1rem;
+		border-left: 3px solid var(--accent);
+		color: var(--muted);
+	}
+</style>

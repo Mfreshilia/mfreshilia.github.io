@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="Tulisan" description="Semua tulisan dan catatan.">
+	<section>
+		<p class="eyebrow">Tulisan</p>
+		<h1 class="page-title">Semua tulisan</h1>
+		<PostList posts={posts} />
+	</section>
+</Base>
+
+<style>
+	.page-title {
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		margin: 0 0 2rem;
+	}
+</style>

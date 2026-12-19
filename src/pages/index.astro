@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../data/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 3);
+---
+
+<Base>
+	<section class="hero">
+		<p class="eyebrow">Website pribadi</p>
+		<h1>{site.tagline}</h1>
+		<p class="lead">{site.intro}</p>
+		<div class="hero-links">
+			{site.links.map((l) => <a href={l.url} class="pill">{l.label} →</a>)}
+		</div>
+	</section>
+
+	<section id="tentang">
+		<p class="eyebrow">Tentang</p>
+		<h2>Sedikit tentang saya</h2>
+		{site.about.map((p) => <p>{p}</p>)}
+	</section>
+
+	<section id="proyek">
+		<p class="eyebrow">Proyek</p>
+		<h2>Yang sedang dan pernah saya kerjakan</h2>
+		<ul class="projects">
+			{
+				site.projects.map((p) => (
+					<li class="card">
+						<h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+						<p class="muted">{p.description}</p>
+						<ul class="tags">
+							{p.tags.map((t) => <li>{t}</li>)}
+						</ul>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="tulisan">
+		<p class="eyebrow">Tulisan</p>
+		<h2>Catatan terbaru</h2>
+		<PostList posts={posts} />
+		<p><a href="/blog/">Lihat semua tulisan →</a></p>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		margin-top: 5rem;
+	}
+
+	.hero h1 {
+		font-size: clamp(2.4rem, 7vw, 3.6rem);
+		margin: 0 0 1.25rem;
+	}
+
+	.lead {
+		font-size: 1.2rem;
+		color: var(--muted);
+		max-width: 38rem;
+		margin: 0;
+	}
+
+	.hero-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 2rem;
+	}
+
+	.pill {
+		display: inline-block;
+		padding: 0.45rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--text);
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+
+	.pill:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.projects {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+		gap: 1rem;
+	}
+
+	.card {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		padding: 1.25rem;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.card h3 {
+		font-size: 1.15rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.card h3 a {
+		color: var(--text);
+	}
+
+	.card p {
+		margin: 0 0 1rem;
+		font-size: 0.95rem;
+		flex: 1;
+	}
+
+	.tags {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.tags li {
+		font-size: 0.75rem;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+</style>
